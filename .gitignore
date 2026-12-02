@@ -1,0 +1,15 @@
+# Local MySQL credentials — every teammate keeps their own copy, never commit it
+.streamlit/secrets.toml
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Exported reports created while testing
+*.csv
+
+# OS / editor
+.DS_Store
+.vscode/
