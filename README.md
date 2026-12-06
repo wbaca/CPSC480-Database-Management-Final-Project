@@ -20,14 +20,16 @@ ingredients it uses; reports can be exported as CSV.
    ```
 2. **Install Python packages**
    ```bash
-   pip3 install -r requirements.txt
+   python3 -m pip install -r requirements.txt
    ```
 3. **Add your MySQL login**: copy `.streamlit/secrets.toml.example` to
    `.streamlit/secrets.toml` and fill in your password.
 4. **Run**
    ```bash
-   streamlit run app.py
+   python3 -m streamlit run app.py
    ```
+   Using `python3 -m` for both commands keeps package installation and Streamlit
+   on the same Python interpreter.
    The app opens at http://localhost:8501.
 
 ## Project structure
