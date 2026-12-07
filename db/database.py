@@ -14,8 +14,6 @@ For multi-step work that must all succeed or all fail:
     except Exception:
         db.rollback()
         raise
-
-Agree on changes with your partner, since every repo class depends on these names.
 """
 from decimal import Decimal
 
