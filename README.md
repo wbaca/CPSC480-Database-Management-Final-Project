@@ -47,15 +47,15 @@ sql/                database dump + views/indexes script
 | 1 | Display records | TODO |
 | 2 | Query with filters | TODO |
 | 3 | Create | TODO |
-| 4 | Delete (soft) | TODO |
+| 4 | Delete (soft) | Suppliers and customers |
 | 5 | Update | TODO |
 | 6 | Transactions (commit/rollback) | `OrderRepo.place_order`, `OrderRepo.void_order` |
 | 7 | CSV export | Reports page |
-| 8 | Group-by | TODO |
-| 9 | Subquery | TODO |
-| 10 | Two 3-table joins | TODO |
+| 8 | Group-by | Sales by day, popular items |
+| 9 | Subquery | Best selling items: items above the average |
+| 10 | Two 3-table joins | Popular items (4 tables), customer order history (3 tables) |
 | 11 | PK/FK constraints | `sql/data-dump.sql` |
-| 12 | Views, indexes | `sql/views_indexes.sql` |
+| 12 | Views, indexes | `v_low_stock`: used by the low stock report |
 | 13 | 5+ entities | 8 tables |
 
 ## Demo video
