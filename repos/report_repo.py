@@ -11,7 +11,7 @@ class ReportRepo:
         self.db = db
 
     def sales_by_day(self, start_date=None, end_date=None) -> pd.DataFrame:
-        """Revenue from Completed orders, one row per day.  [rubric: group-by]
+        """Revenue from Completed orders, one row per day.  how we used group-by
 
         Columns: Day, Orders, ItemsSold, Revenue
         start_date / end_date are optional datetime.date values (inclusive).
@@ -40,7 +40,6 @@ class ReportRepo:
     def popular_items(self) -> pd.DataFrame:
         """Quantity sold and revenue per menu item, most popular first.
 
-        [rubric: group-by, join across 4 tables]
         Voided orders are left out; Open and Completed orders count.
         Columns: Item, Category, QtySold, Revenue
         """
@@ -60,7 +59,7 @@ class ReportRepo:
         )
 
     def above_average_items(self) -> pd.DataFrame:
-        """Menu items that sold more than the average item.  [rubric: subquery]
+        """Menu items that sold more than the average item.  
 
         The inner query totals each item's sales; the middle one averages those
         totals; HAVING keeps only items above that average.
@@ -89,7 +88,7 @@ class ReportRepo:
         )
 
     def low_stock(self) -> pd.DataFrame:
-        """Ingredients at/below ReorderLevel with supplier contact info.  [rubric: view]
+        """Ingredients at/below ReorderLevel with supplier contact info.  how we used a 'view'
 
         Reads the v_low_stock view (see sql/views_indexes.sql).
         Columns: IngredientId, Ingredient, QtyInStock, ReorderLevel, Unit,

@@ -51,7 +51,7 @@ class CustomerRepo:
         )
 
     def order_history(self, customer_id) -> pd.DataFrame:
-        """Every item a customer has ordered, newest order first.  [rubric: 3-table join]
+        """Every item a customer has ordered, newest order first. 3-table join
 
         Columns: OrderId, OrderDate, Status, Item, Quantity, PriceAtOrder, LineTotal
         """

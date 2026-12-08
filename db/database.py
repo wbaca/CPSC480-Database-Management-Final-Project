@@ -25,7 +25,7 @@ import streamlit as st
 class Database:
     """Owns one MySQL connection and exposes small helpers for running SQL.
 
-    Note: get_db() shares this one connection across every browser tab, which
+    get_db() shares this one connection across every browser tab, which
     is fine for a single-user demo but not for several users at the same time.
     """
 
