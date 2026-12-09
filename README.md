@@ -26,7 +26,7 @@ ingredients it uses; reports can be exported as CSV.
    `.streamlit/secrets.toml` and fill in your password.
 4. **Run**
    ```bash
-   python3 -m streamlit run app.py
+   python3 -m streamlit run Database_Connection.py
    ```
    Using `python3 -m` for both commands keeps package installation and Streamlit
    on the same Python interpreter.
@@ -34,21 +34,21 @@ ingredients it uses; reports can be exported as CSV.
 
 ## Project structure
 ```
-app.py              home page / entry point
-pages/              one file per screen (Streamlit builds the sidebar from these)
-db/database.py      Database class: connection, queries, commit/rollback
-repos/              one class per area holding its SQL (MenuRepo, OrderRepo, ...)
-sql/                database dump + views/indexes script
+Database_Connection.py  home page / entry point (checks the MySQL connection)
+pages/                  one file per screen (Streamlit builds the sidebar from these)
+db/database.py          Database class: connection, queries, commit/rollback
+repos/                  one class per area holding its SQL (MenuRepo, OrderRepo, ...)
+sql/                    database dump + views/indexes script
 ```
 
 ## Rubric checklist
 | # | Requirement | Where |
 |---|---|---|
-| 1 | Display records | TODO |
-| 2 | Query with filters | TODO |
-| 3 | Create | TODO |
-| 4 | Delete (soft) | Suppliers and customers |
-| 5 | Update | TODO |
+| 1 | Display records | Every page shows its records in a table: menu items, orders and their line items, ingredients, suppliers, customers and their order history, and each report |
+| 2 | Query with filters | Menu (category, show unavailable), Orders (status, date range), Inventory (low stock only, show inactive suppliers), Customers (search by name/email, include inactive), Sales report (date range) |
+| 3 | Create | Add menu item, add an ingredient to a menu item, place order (`orders` + `order_item` rows), add ingredient, add supplier, add customer |
+| 4 | Delete (soft) | Menu items (`IsAvailable`), suppliers and customers (`IsActive`); each can be restored |
+| 5 | Update | Edit menu item, ingredient, supplier or customer; restock an ingredient; change an ingredient amount in a menu item; mark an order completed or voided |
 | 6 | Transactions (commit/rollback) | `OrderRepo.place_order`, `OrderRepo.void_order` |
 | 7 | CSV export | Reports page |
 | 8 | Group-by | Sales by day, popular items |

@@ -1,6 +1,6 @@
 """Entry point for the Restaurant Order & Inventory app.
 
-Run with:  streamlit run app.py
+Run with:  python3 -m streamlit run Database_Connection.py
 Streamlit builds the sidebar menu automatically from the files in pages/.
 """
 import streamlit as st
