@@ -14,14 +14,14 @@
 /*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
 /*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
 /*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
-SET @MYSQLDUMP_TEMP_LOG_BIN = @@SESSION.SQL_LOG_BIN;
-SET @@SESSION.SQL_LOG_BIN= 0;
 
 --
--- GTID state at the beginning of the backup 
+-- Current Database: `restaurant_order_inventory`
 --
 
-SET @@GLOBAL.GTID_PURGED=/*!80000 '+'*/ '0673f790-d25b-11f1-8eb4-81e3ef033e31:1-78';
+CREATE DATABASE /*!32312 IF NOT EXISTS*/ `restaurant_order_inventory` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci */ /*!80016 DEFAULT ENCRYPTION='N' */;
+
+USE `restaurant_order_inventory`;
 
 --
 -- Table structure for table `category`
@@ -106,7 +106,7 @@ CREATE TABLE `ingredient` (
 
 LOCK TABLES `ingredient` WRITE;
 /*!40000 ALTER TABLE `ingredient` DISABLE KEYS */;
-INSERT INTO `ingredient` VALUES (1,1,'Lettuce',3500.00,'g',500.00),(2,1,'Tomato',2400.00,'g',400.00),(3,2,'Chicken breast',2800.00,'g',600.00),(4,3,'Rice',5000.00,'g',800.00),(5,3,'Tea concentrate',3600.00,'ml',500.00),(6,3,'Sugar',250.00,'g',300.00),(7,1,'Lemon',1000.00,'g',200.00),(8,3,'Flour',3000.00,'g',450.00),(9,3,'Vegetable broth',900.00,'ml',1000.00),(10,3,'Olive oil',1500.00,'ml',250.00);
+INSERT INTO `ingredient` VALUES (1,1,'Lettuce',3170.00,'g',500.00),(2,1,'Tomato',2175.00,'g',400.00),(3,2,'Chicken breast',2800.00,'g',600.00),(4,3,'Rice',5000.00,'g',800.00),(5,3,'Tea concentrate',3400.00,'ml',500.00),(6,3,'Sugar',214.00,'g',300.00),(7,1,'Lemon',1000.00,'g',200.00),(8,3,'Flour',3000.00,'g',450.00),(9,3,'Vegetable broth',900.00,'ml',1000.00),(10,3,'Olive oil',1464.00,'ml',250.00);
 /*!40000 ALTER TABLE `ingredient` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -157,7 +157,7 @@ CREATE TABLE `menu_item` (
   KEY `CategoryId` (`CategoryId`),
   CONSTRAINT `menu_item_ibfk_1` FOREIGN KEY (`CategoryId`) REFERENCES `category` (`CategoryId`) ON DELETE RESTRICT ON UPDATE CASCADE,
   CONSTRAINT `menu_item_chk_1` CHECK ((`Price` >= 0))
-) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -197,7 +197,7 @@ CREATE TABLE `order_item` (
 
 LOCK TABLES `order_item` WRITE;
 /*!40000 ALTER TABLE `order_item` DISABLE KEYS */;
-INSERT INTO `order_item` VALUES (1,1,2,8.50),(1,3,2,3.50),(2,2,1,14.00),(2,4,1,6.50),(3,4,1,6.50),(3,5,2,4.00),(4,1,1,8.50),(4,2,1,14.00);
+INSERT INTO `order_item` VALUES (1,1,2,8.50),(1,3,2,3.50),(2,2,1,14.00),(2,4,1,6.50),(3,4,1,6.50),(3,5,2,4.00),(4,1,1,8.50),(4,2,1,14.00),(8,1,2,8.50),(8,3,2,3.50),(9,1,1,8.50),(10,5,6,4.00),(11,1,2,8.50),(11,3,2,3.50);
 /*!40000 ALTER TABLE `order_item` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -216,10 +216,11 @@ CREATE TABLE `orders` (
   `TableNumber` int DEFAULT NULL,
   PRIMARY KEY (`OrderId`),
   KEY `CustomerId` (`CustomerId`),
+  KEY `idx_orders_status_date` (`Status`,`OrderDate`),
   CONSTRAINT `orders_ibfk_1` FOREIGN KEY (`CustomerId`) REFERENCES `customer` (`CustomerId`) ON DELETE SET NULL ON UPDATE CASCADE,
   CONSTRAINT `orders_chk_1` CHECK ((`Status` in (_utf8mb4'Open',_utf8mb4'Completed',_utf8mb4'Voided'))),
   CONSTRAINT `orders_chk_2` CHECK (((`TableNumber` is null) or (`TableNumber` > 0)))
-) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -228,7 +229,7 @@ CREATE TABLE `orders` (
 
 LOCK TABLES `orders` WRITE;
 /*!40000 ALTER TABLE `orders` DISABLE KEYS */;
-INSERT INTO `orders` VALUES (1,1,'2026-11-24 12:12:00','Completed',3),(2,2,'2026-11-24 13:30:00','Completed',NULL),(3,NULL,'2026-11-25 11:05:00','Open',7),(4,3,'2026-11-25 18:20:00','Completed',4);
+INSERT INTO `orders` VALUES (1,1,'2026-11-24 12:12:00','Completed',3),(2,2,'2026-11-24 13:30:00','Completed',NULL),(3,NULL,'2026-11-25 11:05:00','Open',7),(4,3,'2026-11-25 18:20:00','Completed',4),(8,1,'2026-12-08 15:40:49','Voided',3),(9,2,'2026-12-08 15:42:34','Open',3),(10,NULL,'2026-12-08 15:44:18','Voided',NULL),(11,1,'2026-12-08 17:23:23','Open',3);
 /*!40000 ALTER TABLE `orders` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -259,7 +260,54 @@ LOCK TABLES `supplier` WRITE;
 INSERT INTO `supplier` VALUES (1,'Fresh Fields Produce','sales@freshfields.example','714-555-0201',1),(2,'Valley Protein Co','orders@valleyprotein.example','714-555-0202',1),(3,'Pacific Pantry','supply@pacificpantry.example','714-555-0203',1);
 /*!40000 ALTER TABLE `supplier` ENABLE KEYS */;
 UNLOCK TABLES;
-SET @@SESSION.SQL_LOG_BIN = @MYSQLDUMP_TEMP_LOG_BIN;
+
+--
+-- Temporary view structure for view `v_low_stock`
+--
+
+DROP TABLE IF EXISTS `v_low_stock`;
+/*!50001 DROP VIEW IF EXISTS `v_low_stock`*/;
+SET @saved_cs_client     = @@character_set_client;
+/*!50503 SET character_set_client = utf8mb4 */;
+/*!50001 CREATE VIEW `v_low_stock` AS SELECT 
+ 1 AS `IngredientId`,
+ 1 AS `Ingredient`,
+ 1 AS `QtyInStock`,
+ 1 AS `ReorderLevel`,
+ 1 AS `Unit`,
+ 1 AS `Shortfall`,
+ 1 AS `Supplier`,
+ 1 AS `ContactEmail`,
+ 1 AS `Phone`*/;
+SET character_set_client = @saved_cs_client;
+
+--
+-- Dumping routines for database 'restaurant_order_inventory'
+--
+
+--
+-- Current Database: `restaurant_order_inventory`
+--
+
+USE `restaurant_order_inventory`;
+
+--
+-- Final view structure for view `v_low_stock`
+--
+
+/*!50001 DROP VIEW IF EXISTS `v_low_stock`*/;
+/*!50001 SET @saved_cs_client          = @@character_set_client */;
+/*!50001 SET @saved_cs_results         = @@character_set_results */;
+/*!50001 SET @saved_col_connection     = @@collation_connection */;
+/*!50001 SET character_set_client      = utf8mb4 */;
+/*!50001 SET character_set_results     = utf8mb4 */;
+/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
+/*!50001 CREATE ALGORITHM=UNDEFINED */
+/*!50013 SQL SECURITY DEFINER */
+/*!50001 VIEW `v_low_stock` AS select `i`.`IngredientId` AS `IngredientId`,`i`.`Name` AS `Ingredient`,`i`.`QtyInStock` AS `QtyInStock`,`i`.`ReorderLevel` AS `ReorderLevel`,`i`.`Unit` AS `Unit`,(`i`.`ReorderLevel` - `i`.`QtyInStock`) AS `Shortfall`,`s`.`Name` AS `Supplier`,`s`.`ContactEmail` AS `ContactEmail`,`s`.`Phone` AS `Phone` from (`ingredient` `i` join `supplier` `s` on((`s`.`SupplierId` = `i`.`SupplierId`))) where (`i`.`QtyInStock` <= `i`.`ReorderLevel`) */;
+/*!50001 SET character_set_client      = @saved_cs_client */;
+/*!50001 SET character_set_results     = @saved_cs_results */;
+/*!50001 SET collation_connection      = @saved_col_connection */;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 
 /*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
@@ -270,4 +318,4 @@ SET @@SESSION.SQL_LOG_BIN = @MYSQLDUMP_TEMP_LOG_BIN;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-11-30 11:10:14
+-- Dump completed on 2026-12-11 14:49:54

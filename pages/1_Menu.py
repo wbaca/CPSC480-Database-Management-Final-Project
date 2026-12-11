@@ -95,15 +95,9 @@ if st.button("Mark unavailable" if available else "Mark available"):
 st.subheader(f"Ingredients in {item['Name']}")
 st.dataframe(repo.get_item_ingredients(item_id), hide_index=True)
 
-try:
-    ing_labels = {
-        int(r.IngredientId): f"{r.Name} ({r.Unit})" for r in inventory.list_ingredients().itertuples()
-    }
-except NotImplementedError:
-    # PLACEHOLDER: delete this branch once InventoryRepo.list_ingredients() is written.
-    # IDs 1-10 are the sample-data ingredients, so saving still works against the real DB.
-    st.warning("PLACEHOLDER ingredient names: InventoryRepo.list_ingredients() isn't implemented yet.")
-    ing_labels = {i: f"PLACEHOLDER ingredient #{i}" for i in range(1, 11)}
+ing_labels = {
+    int(r.IngredientId): f"{r.Name} ({r.Unit})" for r in inventory.list_ingredients().itertuples()
+}
 with st.form(f"set_ingredient_{item_id}", clear_on_submit=True):
     st.write("Add an ingredient, or change the amount of one already listed:")
     ingredient_id = st.selectbox("Ingredient", list(ing_labels), format_func=ing_labels.get)

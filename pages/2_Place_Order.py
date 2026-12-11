@@ -55,13 +55,7 @@ else:
         st.rerun()
 
 # --- Order details + submit ---------------------------------------------------
-try:
-    cust_labels = {int(r.CustomerId): f"{r.Name} ({r.Email})" for r in customers.search().itertuples()}
-except NotImplementedError:
-    # PLACEHOLDER: delete this branch once CustomerRepo.search() is written.
-    # IDs 1-3 are the sample-data customers, so orders still save against the real DB.
-    st.warning("PLACEHOLDER customer names: CustomerRepo.search() isn't implemented yet.")
-    cust_labels = {i: f"PLACEHOLDER customer #{i}" for i in range(1, 4)}
+cust_labels = {int(r.CustomerId): f"{r.Name} ({r.Email})" for r in customers.search().itertuples()}
 customer_id = st.selectbox(
     "Customer (optional)", [None] + list(cust_labels),
     format_func=lambda c: "None / walk-in" if c is None else cust_labels[c],

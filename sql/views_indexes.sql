@@ -1,5 +1,7 @@
--- Views and indexes (rubric #12). Run once, after data-dump.sql:
---   mysql -u root -p restaurant_order_inventory < sql/views_indexes.sql
+-- Views and indexes (rubric #12).
+-- Already included in data-dump.sql, so you do NOT need to run this file
+-- (running it after the dump fails because the index already exists).
+-- It's kept as the readable source for the view and index we wrote.
 --
 -- PK and FK columns are already indexed automatically by InnoDB, so the index
 -- below is one we chose for our own queries.
